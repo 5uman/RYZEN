@@ -118,7 +118,7 @@ require_once __DIR__ . '/../includes/header.php';
                 <table class="table align-middle mb-0">
                     <thead>
                         <tr>
-                            <th scope="col">Reference</th>
+                            <th scope="col">Tracking ID</th>
                             <th scope="col">Incident</th>
                             <th scope="col">Location</th>
                             <th scope="col">Priority</th>
