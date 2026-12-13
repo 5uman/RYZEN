@@ -65,12 +65,15 @@ try {
     $priorityExpression = count($priorityExpressions) > 1
         ? 'COALESCE(' . implode(', ', $priorityExpressions) . ')'
         : ($priorityExpressions[0] ?? 'NULL');
+    $simulationExpression = isset($columns['is_simulated']) ? '`is_simulated`' : '0';
+    $scoreExpression = isset($columns['priority_score']) ? '`priority_score`' : 'NULL';
     $where = $isCitizen ? "WHERE `{$reporterColumn}` = :user_id" : '';
-    $sql = "SELECT `{$referenceColumn}` AS reference,
+    $sql = "SELECT `id` AS id, `{$referenceColumn}` AS reference, {$simulationExpression} AS is_simulated,
                    `disaster_type` AS disaster_type,
                    {$locationExpression} AS location,
                    `status` AS status,
                    {$priorityExpression} AS priority,
+                   {$scoreExpression} AS priority_score,
                    `created_at` AS created_at
             FROM `{$table}`
             {$where}
@@ -121,6 +124,7 @@ require_once __DIR__ . '/../includes/header.php';
                             <th scope="col">Priority</th>
                             <th scope="col">Status</th>
                             <th scope="col">Submitted</th>
+                            <?php if (!$isCitizen): ?><th scope="col">Plan</th><?php endif; ?>
                         </tr>
                     </thead>
                     <tbody>
@@ -136,12 +140,18 @@ require_once __DIR__ . '/../includes/header.php';
                             };
                         ?>
                             <tr>
-                                <td class="fw-semibold"><?= esc((string) $report['reference']) ?></td>
+                                <td class="fw-semibold"><?= esc((string) $report['reference']) ?><?php if ((int) $report['is_simulated'] === 1): ?><div><span class="badge text-bg-warning">Demo</span></div><?php endif; ?></td>
                                 <td><?= esc((string) $report['disaster_type']) ?></td>
                                 <td><?= esc((string) ($report['location'] ?? '')) ?></td>
-                                <td><?= esc((string) ($report['priority'] ?? 'Unassessed')) ?></td>
+                                <td>
+                                    <?= esc((string) ($report['priority'] ?? 'Unassessed')) ?>
+                                    <?php if ($report['priority_score'] !== null): ?><div class="small text-secondary"><?= (int) $report['priority_score'] ?>/100 estimate</div><?php endif; ?>
+                                </td>
                                 <td><span class="badge text-bg-<?= esc($statusClass) ?>"><?= esc($status) ?></span></td>
                                 <td><?= esc((string) $report['created_at']) ?></td>
+                                <?php if (!$isCitizen): ?>
+                                    <td><a class="btn btn-sm btn-outline-success" href="<?= $baseUrl ?>/ai/response-plan.php?report_id=<?= (int) $report['id'] ?>">Generate plan</a></td>
+                                <?php endif; ?>
                             </tr>
                         <?php endforeach; ?>
                     </tbody>

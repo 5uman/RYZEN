@@ -36,6 +36,7 @@
 
 - Gemini API keys must never be exposed in JavaScript or public HTML files.
 - API credentials will be stored securely using the `GEMINI_API_KEY` environment variable or a protected `config/gemini.key` file.
+- For the AI response planner, create a Gemini API key in Google AI Studio and store only its raw value in `config/gemini.key` (no quotes or `GEMINI_API_KEY=` prefix). Never paste the key into chat or commit it.
 - Database credentials should be kept outside publicly accessible files.
 - Server-side validation will be used to protect application inputs.
 
@@ -53,3 +54,15 @@ To build a smarter, safer, and more disaster-resilient Nepal through technology,
 
 
 **RescueMind — Technology for Safety. Intelligence for Survival.**
+
+## Operational response features
+
+- The Command Centre separates live and demo incidents, available teams, supplies, and mapped locations.
+- Emergency reports calculate an advisory priority estimate from injuries, affected people, vulnerabilities, access, evacuation, and essential needs. Coordinators must review it.
+- Resource recommendations use reported needs and unreserved stock, favoring the nearest mapped warehouse. Allocations reserve stock and keep live and demo records separate.
+- Rescue Route Intelligence compares OSRM road-network alternatives and flags proximity to reported access issues. Routes require human verification; live and demo locations cannot be mixed.
+- AI response plans use the configured Gemini API key. Generating a plan sends incident details and summarized stock to Google; reporter identity and exact coordinates are excluded. Review incident descriptions for personal details first.
+
+## Brand assets
+
+- The supplied full logo is `assets/images/rescuemind-logo.jpeg`; its shield emblem is used in the shared navigation.

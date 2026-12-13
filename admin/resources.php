@@ -172,18 +172,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 try {
-    $warehouses = $pdo->query('SELECT id, name, district FROM warehouses ORDER BY name')->fetchAll();
+    $warehouses = $pdo->query('SELECT id, name, district, is_simulated FROM warehouses ORDER BY name')->fetchAll();
     $categories = $pdo->query('SELECT id, name, unit FROM resource_categories ORDER BY name')->fetchAll();
     $inventory = $pdo->query(
         'SELECT i.id, i.warehouse_id, i.category_id, i.quantity, i.reserved_quantity, i.expiry_date, i.updated_at,
-                w.name AS warehouse_name, w.district, c.name AS category_name, c.unit
+                w.name AS warehouse_name, w.district, w.is_simulated AS warehouse_simulated,
+                c.name AS category_name, c.unit
          FROM inventory i
          JOIN warehouses w ON w.id = i.warehouse_id
          JOIN resource_categories c ON c.id = i.category_id
          ORDER BY w.name, c.name'
     )->fetchAll();
     if ((int) $item['id'] > 0) {
-        $warehouseName = $pdo->prepare('SELECT name, district FROM warehouses WHERE id = :id');
+        $warehouseName = $pdo->prepare('SELECT name, district, is_simulated FROM warehouses WHERE id = :id');
         $warehouseName->execute(['id' => $item['warehouse_id']]);
         $selectedWarehouse = $warehouseName->fetch() ?: null;
         $categoryName = $pdo->prepare('SELECT name, unit FROM resource_categories WHERE id = :id');
@@ -224,7 +225,7 @@ require_once __DIR__ . '/../includes/header.php';
                 <?php if ((int) $item['id'] > 0): ?>
                     <div class="col-md-6">
                         <label class="form-label">Warehouse</label>
-                        <input class="form-control" value="<?= esc((string) ($selectedWarehouse['name'] ?? '')) ?>" disabled>
+                        <input class="form-control" value="<?= esc((string) ($selectedWarehouse['name'] ?? '')) ?><?= (int) ($selectedWarehouse['is_simulated'] ?? 0) === 1 ? ' (DEMO)' : '' ?>" disabled>
                     </div>
                     <div class="col-md-6">
                         <label class="form-label">Resource category</label>
@@ -237,7 +238,7 @@ require_once __DIR__ . '/../includes/header.php';
                         <select class="form-select" id="warehouse" name="warehouse_id" required>
                             <option value="">Select a warehouse</option>
                             <?php foreach ($warehouses as $warehouse): ?>
-                                <option value="<?= (int) $warehouse['id'] ?>" <?= (string) $item['warehouse_id'] === (string) $warehouse['id'] ? 'selected' : '' ?>><?= esc((string) $warehouse['name']) ?> — <?= esc((string) $warehouse['district']) ?></option>
+                                <option value="<?= (int) $warehouse['id'] ?>" <?= (string) $item['warehouse_id'] === (string) $warehouse['id'] ? 'selected' : '' ?>><?= (int) $warehouse['is_simulated'] === 1 ? '[DEMO] ' : '' ?><?= esc((string) $warehouse['name']) ?> — <?= esc((string) $warehouse['district']) ?></option>
                             <?php endforeach; ?>
                         </select>
                     </div>
@@ -279,7 +280,7 @@ require_once __DIR__ . '/../includes/header.php';
                             $available = (float) $record['quantity'] - (float) $record['reserved_quantity'];
                         ?>
                             <tr>
-                                <td><?= esc((string) $record['warehouse_name']) ?></td>
+                                <td><?= esc((string) $record['warehouse_name']) ?><?php if ((int) $record['warehouse_simulated'] === 1): ?> <span class="badge text-bg-warning">Demo</span><?php endif; ?></td>
                                 <td><?= esc((string) $record['district']) ?></td>
                                 <td><?= esc((string) $record['category_name']) ?> <span class="text-secondary">(<?= esc((string) $record['unit']) ?>)</span></td>
                                 <td><?= esc((string) $record['quantity']) ?></td>

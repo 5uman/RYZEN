@@ -3,8 +3,7 @@
         <div class="row gy-4">
             <div class="col-lg-5">
                 <a class="brand text-white text-decoration-none" href="<?= $baseUrl ?>/index.php">
-                    <span class="brand-mark"><i class="bi bi-shield-plus-fill"></i></span>
-                    <span>Rescue<span>Mind</span></span>
+                    <img class="footer-logo" src="<?= $baseUrl ?>/assets/images/rescuemind-logo.jpeg" alt="RescueMind — Emergency Response &amp; Disaster Management">
                 </a>
                 <p class="mt-3 footer-copy">Smarter disaster reporting and coordinated emergency response for Nepal.</p>
             </div>

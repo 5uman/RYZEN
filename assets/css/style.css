@@ -19,11 +19,8 @@ body {
 .navbar { box-shadow: 0 3px 18px rgba(16, 89, 56, 0.06); }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; color: var(--text); }
 .brand > span:last-child > span { color: var(--green); }
-.brand-mark {
-    width: 38px; height: 38px; border-radius: 10px;
-    display: inline-grid; place-items: center;
-    color: #fff; background: var(--green);
-}
+.brand-emblem { width: 56px; height: 38px; object-fit: cover; }
+.footer-logo { display: block; width: min(100%, 220px); height: auto; padding: 5px; border-radius: 8px; background: #fff; }
 .nav-link { color: #4b5563 !important; font-weight: 600; margin-inline: 3px; }
 .nav-link:hover { color: var(--green) !important; }
 
@@ -47,17 +44,7 @@ body {
     display: grid;
     place-items: center;
 }
-.hero-graphic {
-    width: 240px; height: 240px;
-    border-radius: 50%;
-    background: var(--green-soft);
-    display: grid;
-    place-items: center;
-    color: var(--green);
-    border: 18px solid #fff;
-    box-shadow: 0 0 0 1px #dcece3;
-}
-.hero-graphic i { font-size: 7rem; }
+.hero-logo { display: block; width: min(100%, 430px); max-height: 360px; object-fit: contain; border-radius: 14px; }
 
 .section-space { padding: 88px 0; }
 .section-kicker { color: var(--green); font-weight: 800; text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; }

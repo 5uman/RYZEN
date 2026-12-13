@@ -19,7 +19,7 @@ require_once __DIR__ . '/includes/header.php';
                 </div>
                 <div class="col-lg-5">
                     <div class="hero-panel">
-                        <div class="hero-graphic"><i class="bi bi-broadcast-pin"></i></div>
+                        <img class="hero-logo" src="<?= $baseUrl ?>/assets/images/rescuemind-logo.jpeg" alt="RescueMind — Emergency Response &amp; Disaster Management. Be prepared. Stay safe.">
                     </div>
                 </div>
             </div>
@@ -87,6 +87,11 @@ require_once __DIR__ . '/includes/header.php';
                     ['clipboard2-check', 'Incident tracking', 'Maintain a clear status history from pending to resolved.'],
                     ['bell', 'Notifications', 'Keep participants informed when important incident events occur.'],
                     ['box-seam', 'Resource records', 'Track supplies, distributions and low-stock quantities.'],
+                    ['broadcast-pin', 'Emergency command centre', 'Monitor active emergencies, affected people, available supplies and urgent locations.'],
+                    ['speedometer2', 'Intelligent priority engine', 'Estimate urgency from injuries, affected people, vulnerability, road access and essential needs.'],
+                    ['diagram-3', 'Smart resource allocation', 'Recommend food, water and medical supplies without exceeding reported needs or available stock.'],
+                    ['signpost-split', 'Rescue route intelligence', 'Compare mapped route alternatives and flag nearby reported road blockages.'],
+                    ['stars', 'AI emergency report generator', 'Generate a human-reviewed response plan that explains priorities, shortages and actions.'],
                 ];
                 foreach ($features as [$icon, $title, $description]): ?>
                     <div class="col-md-6 col-lg-4">

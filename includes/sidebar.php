@@ -7,11 +7,11 @@ $links = [
         ['clock-history', 'My Reports', '/reports/list.php'],
     ],
     'Coordinator' => [
-        ['house', 'Dashboard', '/dashboard/index.php'],
+        ['house', 'Command Centre', '/dashboard/command-center.php'],
         ['list-check', 'Reports', '/reports/list.php'],
-        ['map', 'Disaster Map', '/map/index.php'],
+        ['box-seam', 'Resource Allocation', '/resources/allocate.php'],
+        ['signpost-split', 'Rescue Routes', '/map/routes.php'],
         ['people', 'Rescue Teams', '/teams/index.php'],
-        ['box-seam', 'Resources', '/resources/index.php'],
     ],
     'Rescue Team' => [
         ['house', 'Dashboard', '/rescue-team/dashboard.php'],
@@ -19,17 +19,20 @@ $links = [
     ],
     'Admin' => [
         ['house', 'Dashboard', '/admin/dashboard.php'],
+        ['broadcast-pin', 'Command Centre', '/dashboard/command-center.php'],
         ['people', 'Users', '/admin/users.php'],
         ['exclamation-diamond', 'Reports', '/admin/reports.php'],
         ['shield', 'Teams', '/admin/teams.php'],
         ['box-seam', 'Resources', '/admin/resources.php'],
+        ['diagram-3', 'Resource Allocation', '/resources/allocate.php'],
+        ['signpost-split', 'Rescue Routes', '/map/routes.php'],
     ],
 ];
 $roleLinks = $links[$role] ?? $links['Citizen'];
 ?>
 <aside class="app-sidebar">
     <div class="sidebar-brand">
-        <span class="brand-mark"><i class="bi bi-shield-plus-fill"></i></span>
+        <img class="brand-emblem" src="<?= $baseUrl ?>/assets/images/rescuemind-emblem.jpeg" alt="">
         <span>RescueMind</span>
     </div>
     <nav class="sidebar-nav" aria-label="Dashboard navigation">

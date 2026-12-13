@@ -144,6 +144,9 @@ try {
         throw new RuntimeException('The report table is missing required display fields.');
     }
     $descriptionExpression = isset($columns['description']) ? 'r.`description`' : "''";
+    $simulationExpression = isset($columns['is_simulated']) ? 'r.`is_simulated`' : '0';
+    $scoreExpression = isset($columns['priority_score']) ? 'r.`priority_score`' : 'NULL';
+    $priorityExplanationExpression = isset($columns['priority_explanation']) ? 'r.`priority_explanation`' : "''";
     $priorityExpression = $priorityColumn === 'NULL' || !isset($columns[$priorityColumn])
         ? "'Unassessed'"
         : "r.`{$priorityColumn}`";
@@ -153,7 +156,10 @@ try {
     $reporterExpression = $reporterJoin !== '' ? "COALESCE(u.full_name, 'Unknown')" : "'Unknown'";
     $sql = "SELECT r.id, r.`{$referenceColumn}` AS reference, r.disaster_type, {$locationExpression} AS location,
                    {$descriptionExpression} AS description,
-                   r.status, {$priorityExpression} AS priority, r.created_at, {$reporterExpression} AS reporter
+                   r.status, {$priorityExpression} AS priority, {$simulationExpression} AS is_simulated,
+                   {$scoreExpression} AS priority_score,
+                   {$priorityExplanationExpression} AS priority_explanation,
+                   r.created_at, {$reporterExpression} AS reporter
             FROM `{$table}` r {$reporterJoin}";
     $values = [];
     if ($search !== '') {
@@ -202,7 +208,7 @@ require_once __DIR__ . '/../includes/header.php';
         <?php else: ?>
             <div class="dashboard-card table-responsive">
                 <table class="table align-middle mb-0">
-                    <thead><tr><th>Reference</th><th>Incident</th><th>Location and details</th><th>Reported by</th><th>Status</th><th>Priority</th><th>Save</th></tr></thead>
+                    <thead><tr><th>Reference</th><th>Incident</th><th>Location and details</th><th>Reported by</th><th>Status</th><th>Priority</th><th>Save</th><th>Plan</th></tr></thead>
                     <tbody>
                         <?php foreach ($reports as $report): ?>
                             <tr>
@@ -212,6 +218,7 @@ require_once __DIR__ . '/../includes/header.php';
                                         <input type="hidden" name="report_id" value="<?= (int) $report['id'] ?>">
                                     </form>
                                     <span class="fw-semibold"><?= esc((string) $report['reference']) ?></span>
+                                    <?php if ((int) $report['is_simulated'] === 1): ?><div><span class="badge text-bg-warning">Demo</span></div><?php endif; ?>
                                     <div class="small text-secondary"><?= esc((string) $report['created_at']) ?></div>
                                 </td>
                                 <td><?= esc((string) $report['disaster_type']) ?></td>
@@ -235,8 +242,11 @@ require_once __DIR__ . '/../includes/header.php';
                                             <option value="<?= esc($priorityOption) ?>" <?= (string) $report['priority'] === $priorityOption ? 'selected' : '' ?>><?= esc($priorityOption) ?></option>
                                         <?php endforeach; ?>
                                     </select>
+                                    <?php if ($report['priority_score'] !== null): ?><div class="small text-secondary mt-1"><?= (int) $report['priority_score'] ?>/100 automated estimate</div><?php endif; ?>
+                                    <?php if (!empty($report['priority_explanation'])): ?><div class="small text-secondary mt-1"><?= esc((string) $report['priority_explanation']) ?></div><?php endif; ?>
                                 </td>
                                 <td><button class="btn btn-sm btn-success" type="submit" form="report-form-<?= (int) $report['id'] ?>">Save</button></td>
+                                <td><a class="btn btn-sm btn-outline-secondary" href="<?= $baseUrl ?>/ai/response-plan.php?report_id=<?= (int) $report['id'] ?>">Generate plan</a></td>
                             </tr>
                         <?php endforeach; ?>
                     </tbody>

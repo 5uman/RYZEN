@@ -17,7 +17,7 @@ $baseUrl = '/rescuemind';
 <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top border-bottom">
     <div class="container">
         <a class="navbar-brand brand" href="<?= $baseUrl ?>/index.php" aria-label="RescueMind home">
-            <span class="brand-mark"><i class="bi bi-shield-plus-fill"></i></span>
+            <img class="brand-emblem" src="<?= $baseUrl ?>/assets/images/rescuemind-emblem.jpeg" alt="">
             <span>Rescue<span>Mind</span></span>
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation" aria-controls="mainNavigation" aria-expanded="false" aria-label="Toggle navigation">

@@ -239,7 +239,7 @@ require_once __DIR__ . '/../includes/header.php';
                     <tbody>
                         <?php foreach ($teams as $item): ?>
                             <tr>
-                                <td><?= esc((string) $item['team_name']) ?></td>
+                                <td><?= esc((string) $item['team_name']) ?><?php if ((int) $item['is_simulated'] === 1): ?> <span class="badge text-bg-warning">Demo</span><?php endif; ?></td>
                                 <td><?= esc((string) $item['team_type']) ?></td>
                                 <td><?= esc((string) ($item['skills'] ?? '')) ?></td>
                                 <td><?= (int) $item['member_count'] ?></td>
