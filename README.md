@@ -6,11 +6,11 @@
 
 ## Team Members
 
- S.N.  Name 
- 1  Mohammad Aftab Alam 
- 2  Suman Prasad Singh 
- 3  Nimish Thakur 
- 4  Rahul Kumar Thakur 
+   Name 
+-  Mohammad Aftab Alam 
+-  Suman Prasad Singh 
+-  Nimish Thakur 
+-  Rahul Kumar Thakur 
 
 ## AI Tools Used
 - GitHub Copilot
