@@ -6,7 +6,7 @@ x# RescueMind AI
 
 
 
-## 👥 Team Cyber Titans
+## Team Cyber Titans
 
 | Team Member Role |
 
