@@ -171,6 +171,16 @@ By combining location‑based reporting, AI‑assisted analysis and resource coo
 
 - Create structured emergency response plans with the Gemini API.
 
+## Screenshots
+
+| Landing page | Nearby help map |
+|---|---|
+| ![RescueMind landing page](assets/images/screenshots/landing-page.png) | ![Nearby help map with simulated locations labeled](assets/images/screenshots/nearby-help-map.png) |
+
+| Admin dashboard | About and footer |
+|---|---|
+| ![Admin dashboard with emergency request records hidden for privacy](assets/images/screenshots/admin-dashboard-redacted.png) | ![RescueMind about section and footer](assets/images/screenshots/about-and-footer.png) |
+
 
 ##  How AI Works
 
@@ -202,26 +212,6 @@ The plans let coordinators see:
 
 - How resources could be distributed.
 
-### Human Oversight
-
-RescueMind AI gives priority estimates and suggestions as advice. Human emergency coordinators must look over them. Make the final decision.
-
-
-## System Workflow
-
-1. **Report:**. Volunteers who are helping submit emergency reports.
-
-2. **Store:** The report details are saved in the database.
-
-3. **Analyze:** RescueMind AI looks at the report. Guesses the incident priority.
-
-4. **Visualize:** Coordinators look at the incidents. Where they are on the dashboard and map.
-
-5. **Coordinate:** Coordinators look at volunteers, facilities and resources that're available.
-
-6. **Plan:** RescueMind AI helps build response plans. Suggest resources.
-
-7. **Review:** Human coordinators look over the suggestions before acting.
 
 
 ##  Technology Stack
@@ -264,9 +254,7 @@ UI Framework | Bootstrap 5 |
 - Trace Code
 
 
-##  Security and Responsible AI
 
-RescueMind AI is built with information handling and security considerations in mind.
 
 ### Security Considerations
 
@@ -282,40 +270,4 @@ RescueMind AI is built with information handling and security considerations in 
 
 - **Report Verification:** Administrative verification helps distinguish confirmed reports from submissions.
 
-### AI
 
-- **Human Oversight:** AI‑generated recommendations require human review before action.
-
-- **Advisory Decisions:** AI priority estimates and resource recommendations support coordinators but do not replace decision‑making.
-
-- **Data Transparency:** Simulated demonstration information must be distinguished from information.
-
-- **Privacy‑Aware Processing:** Reporter identities and exact coordinates should be excluded from Gemini response‑plan requests.
-
-
-## Future Improvements
-
-Potential improvements include:
-
-- Integration with verified government disaster‑management datasets.
-
-- Real‑time flood and weather information.
-
-- SMS‑based emergency reporting for people without internet access.
-
-- Offline report storage and synchronization when connectivity returns.
-
-- accurate geographic risk visualization.
-
-- Verified hospital, shelter and relief‑centre information.
-
-- Improved multilingual support, including Nepali.
-
-- Integration with authorized emergency response organizations.
-
-
-
-
-** AI. Every Second Matters. Every Resource Counts.**
-
-Developed for the **Trinity Intra‑College Hackathon 2026**.4
