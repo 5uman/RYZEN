@@ -254,20 +254,3 @@ UI Framework | Bootstrap 5 |
 - Trace Code
 
 
-
-
-### Security Considerations
-
-- **API Key Protection:** Private API keys should be stored server‑side using environment variables.
-
-- **Environment Security:** `.env` files should be excluded from version control through `.gitignore`.
-
-- **Password Protection:** User passwords should be securely hashed before storage.
-
-- **Role‑Based Access:** Administrative and sensitive functions should be restricted according to user roles.
-
-- **Data Privacy:** Sensitive missing‑person information and photographs should not be publicly exposed.
-
-- **Report Verification:** Administrative verification helps distinguish confirmed reports from submissions.
-
-
