@@ -15,6 +15,9 @@ require_once __DIR__ . '/includes/header.php';
                             <i class="bi bi-exclamation-triangle-fill me-2"></i>Report Emergency
                         </a>
                         <a class="btn btn-outline-success btn-lg px-4" href="#features">Explore Platform</a>
+                        <a class="btn btn-outline-secondary btn-lg px-4" href="<?= $baseUrl ?>/volunteers/register.php">Offer Help</a>
+                        <a class="btn btn-outline-secondary btn-lg px-4" href="<?= $baseUrl ?>/missing-persons/index.php">Missing Persons</a>
+                        <a class="btn btn-outline-secondary btn-lg px-4" href="<?= $baseUrl ?>/help/nearby.php">Find Nearby Help</a>
                     </div>
                 </div>
                 <div class="col-lg-5">

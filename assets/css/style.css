@@ -136,8 +136,18 @@ body {
     border-radius: 14px;
     padding: 22px;
 }
+.request-location-map { height: 320px; min-height: 260px; border: 1px solid #d5e0d9; border-radius: 12px; }
+.request-location-map.leaflet-container { font: inherit; }
+.request-location-map + .form-text { min-height: 1.25rem; }
+.nearby-help-map { height: min(68vh, 640px); min-height: 360px; border: 1px solid #d5e0d9; border-radius: 12px; }
+.nearby-help-map.leaflet-container { font: inherit; }
+.nearby-help-results { max-height: 68vh; overflow-y: auto; }
 .dashboard-stat { font-size: 2rem; font-weight: 800; color: var(--green-dark); }
 .dashboard-empty { color: var(--muted); padding: 30px; text-align: center; }
+@media (max-width: 575px) {
+    .nearby-help-map { min-height: 300px; height: 45vh; }
+    .nearby-help-results { max-height: none; }
+}
 @media (max-width: 991px) {
     .app-sidebar { top: 66px; width: 78px; padding-inline: 10px; }
     .sidebar-nav a, .sidebar-logout { justify-content: center; padding-inline: 8px; }

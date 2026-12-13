@@ -11,6 +11,8 @@ $pageTitle = 'Emergency Command Centre | RescueMind';
 $pageError = '';
 $activeReports = [];
 $supplies = [];
+$availableVolunteers = [];
+$volunteerCount = 0;
 $metrics = ['active' => 0, 'affected' => 0, 'teams' => 0, 'urgent' => 0];
 $demoMetrics = ['active' => 0, 'affected' => 0, 'teams' => 0, 'urgent' => 0];
 
@@ -21,13 +23,17 @@ try {
     }
 
     $activeReports = $pdo->query(
-        "SELECT id, report_reference, disaster_type, district, municipality, exact_location,
-                latitude, longitude, description, status, priority_level, priority_score,
-                road_accessibility, affected_people, injured_people, missing_people,
-                evacuation_needed, vulnerable_households, food_requirements, is_simulated,
-                water_requirements, medical_requirements, shelter_requirements, created_at
-         FROM emergency_reports
-         WHERE status NOT IN ('Resolved', 'Rejected')"
+        "SELECT r.id, r.report_reference, r.disaster_type, r.district, r.municipality, r.exact_location,
+                r.latitude, r.longitude, r.description, r.status, r.priority_level, r.priority_score,
+                r.road_accessibility, r.affected_people, r.injured_people, r.missing_people,
+                r.evacuation_needed, r.vulnerable_households, r.food_requirements, r.is_simulated,
+                r.water_requirements, r.medical_requirements, r.shelter_requirements, r.created_at,
+                COALESCE(NULLIF(r.contact_name, ''), u.full_name, 'Unknown') AS contact_name,
+                COALESCE(NULLIF(r.contact_phone, ''), u.phone, 'Not provided') AS contact_phone,
+                COALESCE(NULLIF(r.help_needed, ''), r.description, 'Not specified') AS help_needed
+         FROM emergency_reports r
+         LEFT JOIN users u ON u.id = r.submitted_by
+         WHERE r.status NOT IN ('Resolved', 'Rejected')"
     )->fetchAll();
 
     foreach ($activeReports as &$report) {
@@ -75,6 +81,28 @@ try {
          GROUP BY c.id, c.name, c.unit, w.is_simulated
          ORDER BY c.name, w.is_simulated'
     )->fetchAll();
+    if (tableExists('volunteer_applications') && tableExists('volunteer_assignments')) {
+        $volunteerCount = (int) $pdo->query(
+            "SELECT COUNT(*)
+             FROM volunteer_applications v
+             WHERE v.status = 'Approved'
+               AND NOT EXISTS (
+                   SELECT 1 FROM volunteer_assignments a
+                   WHERE a.volunteer_id = v.id AND a.status IN ('Assigned', 'In Progress')
+               )"
+        )->fetchColumn();
+        $availableVolunteers = $pdo->query(
+            "SELECT v.full_name, v.mobile_number, v.location, v.help_type, v.availability
+             FROM volunteer_applications v
+             WHERE v.status = 'Approved'
+               AND NOT EXISTS (
+                   SELECT 1 FROM volunteer_assignments a
+                   WHERE a.volunteer_id = v.id AND a.status IN ('Assigned', 'In Progress')
+               )
+             ORDER BY v.created_at DESC, v.full_name
+             LIMIT 8"
+        )->fetchAll();
+    }
 } catch (Throwable $exception) {
     error_log('Command centre load error: ' . $exception->getMessage());
     $pageError = 'Command centre data could not be loaded.';
@@ -114,7 +142,10 @@ require_once __DIR__ . '/../includes/header.php';
                 <h1 class="h2 mb-1">Emergency Command Centre</h1>
                 <p class="text-secondary mb-0">Live and demo records are distinguished. Automated priority estimates require coordinator review.</p>
             </div>
-            <a class="btn btn-outline-success" href="<?= $baseUrl ?>/map/routes.php"><i class="bi bi-signpost-split me-2"></i>Rescue routes</a>
+            <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-outline-success" href="<?= $baseUrl ?>/help/nearby.php"><i class="bi bi-geo-alt me-2"></i>Nearby help</a>
+                <a class="btn btn-outline-success" href="<?= $baseUrl ?>/map/routes.php"><i class="bi bi-signpost-split me-2"></i>Rescue routes</a>
+            </div>
         </div>
         <?php if ($pageError !== ''): ?><div class="alert alert-danger"><?= esc($pageError) ?></div><?php endif; ?>
 
@@ -155,6 +186,33 @@ require_once __DIR__ . '/../includes/header.php';
             </div>
         </div>
 
+        <section class="dashboard-card mb-4" id="approved-volunteers">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                <div>
+                    <h2 class="h5 mb-1">Approved volunteers ready to help</h2>
+                    <p class="small text-secondary mb-0"><?= $volunteerCount ?> approved volunteer<?= $volunteerCount === 1 ? '' : 's' ?> without an active assignment. Pending and rejected applications are not shown.</p>
+                </div>
+                <a class="btn btn-sm btn-outline-success" href="<?= $baseUrl ?>/volunteers/assign.php">Assign volunteer</a>
+            </div>
+            <?php if (!$availableVolunteers): ?>
+                <p class="text-secondary mb-0">No approved, unassigned volunteers are available right now.</p>
+            <?php else: ?>
+                <div class="row g-3">
+                    <?php foreach ($availableVolunteers as $volunteer): ?>
+                        <div class="col-md-6 col-xl-3">
+                            <article class="border rounded-3 p-3 h-100">
+                                <h3 class="h6 mb-1"><?= esc((string) $volunteer['full_name']) ?></h3>
+                                <p class="small text-success fw-semibold mb-2"><?= esc((string) $volunteer['help_type']) ?></p>
+                                <p class="small mb-1"><i class="bi bi-geo-alt me-1"></i><?= esc((string) $volunteer['location']) ?></p>
+                                <p class="small mb-1"><i class="bi bi-calendar-check me-1"></i><?= esc((string) $volunteer['availability']) ?></p>
+                                <a class="small" href="tel:<?= esc((string) $volunteer['mobile_number']) ?>"><?= esc((string) $volunteer['mobile_number']) ?></a>
+                            </article>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
+        </section>
+
         <section class="dashboard-card">
             <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
                 <div>
@@ -168,13 +226,19 @@ require_once __DIR__ . '/../includes/header.php';
             <?php else: ?>
                 <div class="table-responsive">
                     <table class="table align-middle mb-0">
-                        <thead><tr><th>Report</th><th>Incident</th><th>Location</th><th>Priority estimate</th><th>Road</th><th>Actions</th></tr></thead>
+                        <thead><tr><th>Tracking ID</th><th>Request details</th><th>Location</th><th>Affected</th><th>Priority estimate</th><th>Road</th><th>Actions</th></tr></thead>
                         <tbody>
                             <?php foreach ($urgentReports as $report): ?>
                                 <tr>
                                     <td class="fw-semibold"><?= esc((string) $report['report_reference']) ?><?php if ((int) $report['is_simulated'] === 1): ?><div><span class="badge text-bg-warning">Demo</span></div><?php endif; ?></td>
-                                    <td><?= esc((string) $report['disaster_type']) ?><div class="small text-secondary"><?= esc((string) $report['status']) ?></div></td>
+                                    <td>
+                                        <strong><?= esc((string) $report['contact_name']) ?></strong>
+                                        <div class="small text-secondary"><?= esc((string) $report['contact_phone']) ?></div>
+                                        <div><?= esc((string) $report['disaster_type']) ?> · <?= esc((string) $report['status']) ?></div>
+                                        <div class="small text-secondary"><?= esc(function_exists('mb_substr') ? mb_substr((string) $report['help_needed'], 0, 180) : substr((string) $report['help_needed'], 0, 180)) ?></div>
+                                    </td>
                                     <td><?= esc(implode(', ', array_filter([$report['district'], $report['municipality'], $report['exact_location']]))) ?></td>
+                                    <td><?= number_format((int) $report['affected_people']) ?></td>
                                     <td><?= esc((string) $report['estimated_level']) ?><div class="small text-secondary"><?= (int) $report['estimated_score'] ?>/100 · <?= esc((string) $report['estimated_explanation']) ?></div></td>
                                     <td><?= esc((string) $report['road_accessibility']) ?></td>
                                     <td class="text-nowrap">

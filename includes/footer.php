@@ -12,6 +12,9 @@
                 <a href="<?= $baseUrl ?>/index.php#about">About</a>
                 <a href="<?= $baseUrl ?>/index.php#features">Features</a>
                 <a href="<?= $baseUrl ?>/index.php#disasters">Disaster categories</a>
+                <a href="<?= $baseUrl ?>/volunteers/register.php">Offer help</a>
+                <a href="<?= $baseUrl ?>/missing-persons/index.php">Missing persons</a>
+                <a href="<?= $baseUrl ?>/help/nearby.php">Find nearby help</a>
             </div>
             <div class="col-6 col-lg-4">
                 <h2 class="footer-heading">Emergency information</h2>

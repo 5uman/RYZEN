@@ -26,6 +26,9 @@ $baseUrl = '/rescuemind';
         <div class="collapse navbar-collapse" id="mainNavigation">
             <ul class="navbar-nav ms-auto align-items-lg-center">
                 <li class="nav-item"><a class="nav-link" href="<?= $baseUrl ?>/index.php">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="<?= $baseUrl ?>/volunteers/register.php">Offer Help</a></li>
+                <li class="nav-item"><a class="nav-link" href="<?= $baseUrl ?>/missing-persons/index.php">Missing Persons</a></li>
+                <li class="nav-item"><a class="nav-link" href="<?= $baseUrl ?>/help/nearby.php">Find Nearby Help</a></li>
                 <li class="nav-item"><a class="nav-link" href="<?= $baseUrl ?>/index.php#about">About</a></li>
                 <li class="nav-item"><a class="nav-link" href="<?= $baseUrl ?>/index.php#features">Features</a></li>
                 <li class="nav-item"><a class="nav-link" href="<?= $baseUrl ?>/index.php#contact">Contact</a></li>

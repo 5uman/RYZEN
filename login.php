@@ -1,15 +1,15 @@
 <?php
 $pageTitle = 'Login | RescueMind';
-require_once __DIR__ . '/includes/header.php';
+require_once __DIR__ . '/includes/auth.php';
 require_once __DIR__ . '/config/database.php';
-
-$errors = [];
-$identifier = '';
 
 if (isLoggedIn()) {
     header('Location: /rescuemind/dashboard/index.php');
     exit;
 }
+
+$errors = [];
+$identifier = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $identifier = trim($_POST['identifier'] ?? '');
@@ -70,6 +70,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 }
+
+require_once __DIR__ . '/includes/header.php';
 ?>
 <main class="section-space">
     <div class="container">

@@ -12,6 +12,9 @@ $counts = [
     'reports' => 0,
     'teams' => 0,
     'inventory' => 0,
+    'volunteers' => 0,
+    'missing_persons' => 0,
+    'facilities' => 0,
 ];
 
 try {
@@ -25,6 +28,21 @@ try {
         if (tableExists($table)) {
             $counts[$key] = (int) $pdo->query("SELECT COUNT(*) FROM `{$table}`")->fetchColumn();
         }
+    }
+    if (tableExists('volunteer_applications')) {
+        $counts['volunteers'] = (int) $pdo->query(
+            "SELECT COUNT(*) FROM volunteer_applications WHERE status = 'Pending'"
+        )->fetchColumn();
+    }
+    if (tableExists('missing_person_reports')) {
+        $counts['missing_persons'] = (int) $pdo->query(
+            "SELECT COUNT(*) FROM missing_person_reports WHERE review_status = 'Pending'"
+        )->fetchColumn();
+    }
+    if (tableExists('help_facilities')) {
+        $counts['facilities'] = (int) $pdo->query(
+            'SELECT COUNT(*) FROM help_facilities WHERE is_verified = 0 AND is_simulated = 0'
+        )->fetchColumn();
     }
 } catch (Throwable $exception) {
     error_log('Admin dashboard error: ' . $exception->getMessage());
@@ -46,6 +64,9 @@ try {
                 ['reports', 'Reports', 'exclamation-triangle', '/admin/reports.php'],
                 ['teams', 'Rescue teams', 'shield', '/admin/teams.php'],
                 ['inventory', 'Inventory records', 'box-seam', '/admin/resources.php'],
+                ['volunteers', 'Pending volunteers', 'person-check', '/admin/volunteers.php'],
+                ['missing_persons', 'Pending missing-person reports', 'person-exclamation', '/admin/missing-persons.php'],
+                ['facilities', 'Facilities needing verification', 'hospital', '/admin/facilities.php'],
             ] as [$key, $label, $icon, $path]): ?>
                 <div class="col-sm-6 col-xl-3">
                     <a class="dashboard-card d-block text-decoration-none text-reset h-100" href="<?= $baseUrl . esc($path) ?>">

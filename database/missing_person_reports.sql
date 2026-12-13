@@ -1,0 +1,30 @@
+CREATE TABLE IF NOT EXISTS missing_person_reports (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    tracking_code VARCHAR(40) NOT NULL,
+    reporter_user_id INT UNSIGNED NOT NULL,
+    missing_person_name VARCHAR(150) NOT NULL,
+    age TINYINT UNSIGNED NOT NULL,
+    gender VARCHAR(50) NULL,
+    photo_filename VARCHAR(69) NOT NULL,
+    photo_mime VARCHAR(30) NOT NULL DEFAULT 'image/jpeg',
+    last_known_location VARCHAR(500) NOT NULL,
+    date_last_seen DATE NOT NULL,
+    physical_description TEXT NOT NULL,
+    reporter_name VARCHAR(150) NOT NULL,
+    reporter_phone VARCHAR(30) NOT NULL,
+    review_status ENUM('Pending', 'Verified', 'Rejected') NOT NULL DEFAULT 'Pending',
+    case_status ENUM('Missing', 'Found', 'Closed') NOT NULL DEFAULT 'Missing',
+    public_location VARCHAR(255) NULL,
+    public_summary VARCHAR(1200) NULL,
+    reviewed_by INT UNSIGNED NULL,
+    reviewed_at TIMESTAMP NULL DEFAULT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    UNIQUE KEY uq_missing_person_tracking_code (tracking_code),
+    INDEX idx_missing_person_reporter (reporter_user_id, created_at),
+    INDEX idx_missing_person_public (review_status, case_status),
+    CONSTRAINT fk_missing_person_reporter
+        FOREIGN KEY (reporter_user_id) REFERENCES users(id) ON DELETE CASCADE,
+    CONSTRAINT fk_missing_person_reviewer
+        FOREIGN KEY (reviewed_by) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
