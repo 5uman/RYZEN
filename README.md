@@ -6,11 +6,11 @@
 
 ## Team Members
 
-| S.N. | Name |
-| 1 | Mohammad Aftab Alam |
-| 2 | Suman Prasad Singh |
-| 3 | Nimish Thakur |
-| 4 | Rahul Kumar Thakur |
+ S.N.  Name 
+ 1  Mohammad Aftab Alam 
+ 2  Suman Prasad Singh 
+ 3  Nimish Thakur 
+ 4  Rahul Kumar Thakur 
 
 ## AI Tools Used
 - GitHub Copilot
@@ -23,14 +23,14 @@
 
 ## Technology Stack
 
-| Technology | Purpose |
-| PHP 8+ | Backend development |
-| MariaDB / MySQL | Database management |
-| Bootstrap 5 | Responsive user interface |
-| Leaflet.js | Interactive maps |
-| OpenStreetMap | Geographic map data |
-| Chart.js | Data visualization |
-| Google Gemini API | AI-powered assistance |
+ -Technology  Purpose 
+ -PHP 8+ | Backend |development 
+ -MariaDB / MySQL  Database management 
+ -Bootstrap 5  Responsive user interface 
+ -Leaflet.js | Interactive maps 
+ -OpenStreetMap | Geographic map data 
+ -Chart.js | Data visualization 
+ -Google Gemini API | AI-powered assistance 
 
 ## Security Considerations
 
